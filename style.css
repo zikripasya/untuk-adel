@@ -1,0 +1,247 @@
+:root {
+  box-sizing: border-box;
+  --bg: #ffd9e6;
+  --card: #fff5f8;
+  --ink: #6b1838;
+  --pink: #e83e7c;
+  --soft: #ffa9c6;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #3a0c20;
+    --card: #551630;
+    --ink: #ffe3ed;
+    --pink: #ff6fa3;
+    --soft: #a33a63;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #3a0c20;
+  --card: #551630;
+  --ink: #ffe3ed;
+  --pink: #ff6fa3;
+  --soft: #a33a63;
+}
+* {
+  box-sizing: inherit;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    18px/1.7 Nunito,
+    sans-serif;
+  text-align: center;
+  overflow-x: hidden;
+}
+section {
+  display: none;
+  max-width: 460px;
+  margin: auto;
+  padding: 48px 22px;
+}
+section.on {
+  display: block;
+}
+h1,
+h2 {
+  font-family: Pacifico, cursive;
+  font-weight: 400;
+  color: var(--pink);
+  line-height: 1.4;
+  margin: 0 0 18px;
+}
+button {
+  font:
+    700 17px Nunito,
+    sans-serif;
+  background: var(--pink);
+  color: var(--card);
+  border: 0;
+  border-radius: 40px;
+  padding: 13px 28px;
+  margin: 8px;
+  cursor: pointer;
+}
+button:focus-visible {
+  outline: 3px solid var(--ink);
+}
+.big {
+  font-size: 130px;
+  background: none;
+  padding: 0;
+  animation: goyang 1.6s infinite;
+}
+@keyframes goyang {
+  0%,
+  70%,
+  100% {
+    transform: rotate(0);
+  }
+  78% {
+    transform: rotate(-9deg);
+  }
+  88% {
+    transform: rotate(9deg);
+  }
+}
+.cake {
+  width: 220px;
+  margin: 60px auto 24px;
+  position: relative;
+}
+.layer {
+  height: 55px;
+  background: var(--pink);
+  border-radius: 14px 14px 6px 6px;
+  border-top: 16px solid var(--card);
+}
+.layer.top {
+  width: 150px;
+  margin: auto;
+  background: var(--soft);
+}
+.lilin {
+  width: 12px;
+  height: 46px;
+  background: var(--card);
+  margin: auto;
+  position: relative;
+}
+.api {
+  position: absolute;
+  left: -4px;
+  top: -30px;
+  width: 20px;
+  height: 28px;
+  background: #ffb52e;
+  border-radius: 50% 50% 50% 50%/60% 60% 40% 40%;
+  animation: goyang 0.9s infinite;
+}
+.mati {
+  display: none;
+}
+.foto {
+  background: var(--card);
+  padding: 12px 12px 8px;
+  margin: 0 auto 28px;
+  max-width: 300px;
+  transform: rotate(-3deg);
+}
+.foto:nth-of-type(even) {
+  transform: rotate(3deg);
+}
+.foto div {
+  aspect-ratio: 1;
+  background: var(--soft);
+  display: grid;
+  place-items: center;
+  font-size: 64px;
+}
+.surat {
+  background: var(--card);
+  border-radius: 8px;
+  padding: 26px 22px;
+  text-align: left;
+  white-space: pre-line;
+  min-height: 200px;
+}
+#tanya {
+  min-height: 200px;
+}
+.hati {
+  position: fixed;
+  top: -30px;
+  pointer-events: none;
+  animation: jatuh 3s linear forwards;
+}
+@keyframes jatuh {
+  to {
+    transform: translateY(110vh) rotate(300deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+  }
+  .hati {
+    display: none;
+  }
+}
+.foto img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+/* Hati melayang */
+.melayang {
+  position: fixed;
+  bottom: -40px;
+  z-index: -1;
+  opacity: 0.5;
+  animation: naik linear infinite;
+}
+@keyframes naik {
+  to {
+    transform: translateY(-115vh) rotate(40deg);
+  }
+}
+
+/* Foto ala polaroid */
+.foto {
+  position: relative;
+  box-shadow: 0 10px 22px rgba(107, 24, 56, 0.2);
+}
+.foto::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 35%;
+  width: 30%;
+  height: 26px;
+  background: var(--soft);
+  opacity: 0.8;
+  transform: rotate(-4deg);
+}
+
+/* Kertas surat bergaris */
+.surat {
+  line-height: 32px;
+  background-image: repeating-linear-gradient(
+    transparent 0 31px,
+    var(--soft) 31px 32px
+  );
+  background-position-y: 26px;
+}
+
+/* Taburan di kue */
+.layer {
+  background-image: radial-gradient(#fff 3px, transparent 4px);
+  background-size: 28px 24px;
+}
+#kunci {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+#kode {
+  width: 160px;
+  font-size: 28px;
+  text-align: center;
+  letter-spacing: 8px;
+  padding: 8px;
+  border: 3px solid var(--pink);
+  border-radius: 16px;
+}

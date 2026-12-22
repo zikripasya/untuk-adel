@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Untuk Adel sayang</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="kunci">
+      <h1>Eits, ini khusus Adel</h1>
+      <p>Masukkan tanggal jadian kita</p>
+      <input id="kode" type="tel" maxlength="4" aria-label="Tanggal jadian" />
+      <button onclick="buka()">Buka</button>
+      <p id="salah"></p>
+    </div>
+    <section class="on">
+      <h1>Adel sayang,<br />ada sesuatu buat kamu</h1>
+      <button class="big" onclick="hujan();ke(1)" aria-label="Buka kado">
+        🎁
+      </button>
+      <p>Ketuk kadonya</p>
+    </section>
+
+    <section>
+      <h2>Tiup lilinnya dulu</h2>
+      <p id="pesan">Buat satu permintaan, lalu tekan tombolnya.</p>
+      <div class="cake">
+        <div class="lilin"><div class="api" id="api"></div></div>
+        <div class="layer top"></div>
+        <div class="layer"></div>
+      </div>
+      <button id="tiup" onclick="tiup()">Tiup lilin</button>
+    </section>
+
+    <section>
+      <h2>Kita berdua</h2>
+      <div class="foto">
+        <img src="foto/1.jpeg" alt="" />
+        Awalnya cuma kenal, eh jadi sayang
+      </div>
+      <div class="foto">
+        <img src="foto/2.jpeg" alt="" />
+        Senyummu, tempat favoritku
+      </div>
+      <div class="foto">
+        <img src="foto/3.jpeg" alt="" />
+        Dan semoga masih banyak lagi
+      </div>
+      <button onclick="ke(3);ketik()">Baca suratku</button>
+    </section>
+
+    <section>
+      <h2>Surat buat Adel</h2>
+      <div class="surat" id="surat"></div>
+      <button onclick="ke(4)">Satu pertanyaan lagi</button>
+    </section>
+
+    <section id="tanya">
+      <h2>Adel sayang aku nggak?</h2>
+      <button
+        onclick="hujan();this.parentNode.innerHTML='<h2>Aku juga sayang kamu, Adel 💗</h2><p>Selamat ulang tahun, cantik.</p>'"
+      >
+        Sayang dong
+      </button>
+      <button onpointerenter="kabur(this)" onclick="kabur(this)">Nggak</button>
+    </section>
+
+    <script src="script.js"></script>
+  </body>
+</html>
