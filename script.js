@@ -24,7 +24,7 @@ function tiup() {
   b.onclick = () => ke(2);
 }
 const isi =
-  "Selamat ulang tahun, Sayang.\n\nMakasih sudah hadir dan bikin hari-hariku jadi lebih berwarna. Aku suka caramu tertawa, caramu perhatian, dan caramu jadi diri sendiri.\n\nSemoga kamu selalu sehat, bahagia, dan semua impianmu pelan-pelan jadi nyata. Aku mau terus ada di sana buat lihat itu.\n\nAku sayang kamu.";
+  "Selamat ulang tahun, Sayang 💗 \n\nCieee, nambah umur nih. Aku bukan orang yang jago ngerangkai kata, tapi khusus hari ini aku coba ya. Makasih udah ada. Makasih udah sabar sama aku, apalagi pas aku lagi nyebelin. Hari yang biasa aja jadi seru kalau ada kamu.\n\nSemoga kamu sehat terus, banyak ketawanya, dan yang lagi kamu kejar pelan-pelan dapet. Kalau capek, cerita aja. Aku dengerin.\n\nAku sayang kamu. Banget!";
 let t;
 function ketik() {
   const el = document.getElementById("surat");
@@ -50,7 +50,7 @@ for (let i = 0; i < 18; i++) {
   h.style.animationDelay = -Math.random() * 12 + "s";
   document.body.append(h);
 }
-const KODE = "1402"; // ganti: tanggal lalu bulan jadian
+const KODE = "1004"; // ganti: tanggal lalu bulan jadian
 let coba = 0;
 function buka() {
   if (document.getElementById("kode").value === KODE) {
@@ -63,4 +63,12 @@ function buka() {
     "Petunjuk: tanggal dulu, baru bulan 💗",
   ];
   document.getElementById("salah").textContent = goda[Math.min(coba++, 2)];
+}
+function sayang() {
+  document.getElementById("tanya").innerHTML = `
+    <div class="love">💖</div>
+    <h2>Aku juga sayang kamu, Sayang</h2>
+    <p>Selamat ulang tahun, cantik.</p>`;
+  hujan();
+  setTimeout(hujan, 1200);
 }

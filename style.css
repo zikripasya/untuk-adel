@@ -245,3 +245,13 @@ button:focus-visible {
   border: 3px solid var(--pink);
   border-radius: 16px;
 }
+.love {
+  font-size: 140px;
+  line-height: 1.3;
+  animation: denyut 1s infinite;
+}
+@keyframes denyut {
+  50% {
+    transform: scale(1.2);
+  }
+}
